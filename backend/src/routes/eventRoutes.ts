@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { bookingController } from '../controllers/bookingController';
 import { eventController } from '../controllers/eventController';
 import { authenticate, requireAdmin } from '../middleware/authMiddleware';
 
@@ -12,5 +13,7 @@ router.get('/', eventController.list);
 router.post('/', requireAdmin, eventController.create);
 router.put('/:id', requireAdmin, eventController.update);
 router.delete('/:id', requireAdmin, eventController.remove);
+router.post('/:id/book', bookingController.book);
+router.post('/:id/add-seats', requireAdmin, bookingController.addSeats);
 
 export const eventRoutes = router;
