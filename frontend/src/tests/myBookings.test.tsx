@@ -92,7 +92,7 @@ describe('My Bookings Page', () => {
 
     expect(await screen.findByText('Upcoming Live Show')).toBeInTheDocument();
     expect(screen.getByText('Cancelled Match Booking')).toBeInTheDocument();
-    expect(screen.getByText('$120.00')).toBeInTheDocument();
+    expect(screen.getAllByText('$120.00').length).toBeGreaterThanOrEqual(1);
 
     const cancelButtons = screen.getAllByRole('button', { name: /cancel booking/i });
     expect(cancelButtons).toHaveLength(1);

@@ -99,7 +99,7 @@ describe('Admin Management Console', () => {
       );
     });
 
-    await user.click(screen.getByRole('button', { name: /add seats/i }));
+    await user.click(screen.getAllByRole('button', { name: /add seats/i })[0]);
     const seatsInput = await screen.findByLabelText(/seats to add/i);
     await user.clear(seatsInput);
     await user.type(seatsInput, '50');

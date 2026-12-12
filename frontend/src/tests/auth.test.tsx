@@ -38,7 +38,7 @@ describe('Authentication Flow', () => {
 
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /create account/i }));
+    await user.click(screen.getByRole('tab', { name: /create account/i }));
     await user.type(screen.getByLabelText(/full name/i), 'Alice');
     await user.type(screen.getByLabelText(/email address/i), 'alice@test.com');
     await user.type(screen.getByLabelText(/password/i), 'Secret123!');
@@ -48,7 +48,7 @@ describe('Authentication Flow', () => {
       expect(apiClient.register).toHaveBeenCalledWith('Alice', 'alice@test.com', 'Secret123!');
     });
 
-    expect(await screen.findByText(/upcoming events/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
   });
 
   it('displays an error message when login fails', async () => {
