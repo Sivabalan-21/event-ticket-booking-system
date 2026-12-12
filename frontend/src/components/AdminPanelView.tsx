@@ -150,10 +150,10 @@ export function AdminPanelView({
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
-            + Add Event
+            Add Event
           </button>
         </div>
       </div>
@@ -162,35 +162,36 @@ export function AdminPanelView({
         <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
           <thead className="bg-slate-950/70 text-xs uppercase tracking-wider text-slate-400">
             <tr>
-              <th className="px-4 py-3.5">Code</th>
               <th className="px-4 py-3.5">Event</th>
-              <th className="px-4 py-3.5">Category</th>
-              <th className="px-4 py-3.5">Date &amp; Time</th>
-              <th className="px-4 py-3.5">Price</th>
-              <th className="px-4 py-3.5">Seats</th>
+              <th className="px-3 py-3.5">Category</th>
+              <th className="px-3 py-3.5">Date &amp; Time</th>
+              <th className="px-3 py-3.5">Price</th>
+              <th className="px-3 py-3.5">Seats</th>
               <th className="px-4 py-3.5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/80">
             {events.map((event) => (
               <tr key={event.id} className="hover:bg-slate-800/40">
-                <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-indigo-300">
-                  {event.eventCode}
-                </td>
                 <td className="px-4 py-3.5">
-                  <p className="font-semibold text-white">{event.name}</p>
-                  <p className="text-xs text-slate-400">{event.venue}</p>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-indigo-300">
+                      {event.eventCode}
+                    </span>
+                    <p className="font-semibold text-white">{event.name}</p>
+                  </div>
+                  <p className="mt-0.5 text-xs text-slate-400">{event.venue}</p>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 capitalize text-slate-300">
+                <td className="whitespace-nowrap px-3 py-3.5 capitalize text-slate-300">
                   {event.category}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-slate-300">
+                <td className="px-3 py-3.5 text-xs text-slate-300">
                   {formatEventDate(event.dateTime)}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 font-medium text-white">
+                <td className="whitespace-nowrap px-3 py-3.5 font-medium text-white">
                   {formatCurrency(event.ticketPrice)}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5">
+                <td className="whitespace-nowrap px-3 py-3.5">
                   <span
                     className={`font-semibold ${
                       event.seatsAvailable === 0 ? 'text-rose-400' : 'text-emerald-400'
@@ -200,7 +201,7 @@ export function AdminPanelView({
                   </span>
                 </td>
                 <td className="whitespace-nowrap px-4 py-3.5 text-right">
-                  <div className="inline-flex items-center gap-2">
+                  <div className="inline-flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -208,7 +209,7 @@ export function AdminPanelView({
                         setSeatsToAdd('25');
                         setFormError(null);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                     >
                       <PlusCircle className="h-3.5 w-3.5" />
                       Add Seats
@@ -216,7 +217,7 @@ export function AdminPanelView({
                     <button
                       type="button"
                       onClick={() => openEditModal(event)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
@@ -224,7 +225,7 @@ export function AdminPanelView({
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(event)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete

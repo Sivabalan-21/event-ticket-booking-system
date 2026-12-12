@@ -79,7 +79,7 @@ describe('Admin Management Console', () => {
     render(<App />);
     await user.click(await screen.findByRole('button', { name: /admin console/i }));
 
-    await user.click(screen.getByRole('button', { name: /\+ add event/i }));
+    await user.click(screen.getByRole('button', { name: /add event/i }));
     await user.type(screen.getByLabelText(/event code/i), 'NEW-99');
     await user.type(screen.getByLabelText(/event name/i), 'AI Expo');
     await user.type(screen.getByLabelText(/venue/i), 'Tech Hub');

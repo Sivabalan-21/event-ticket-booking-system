@@ -10,6 +10,7 @@ node_modules/
 dist/
 build/
 coverage/
+*.tsbuildinfo
 
 # Database files (keep schema & migrations, ignore local runtime db journals/test dbs)
 *.db

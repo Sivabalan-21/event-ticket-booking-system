@@ -110,9 +110,9 @@ export function MyBookingsView({ bookings, loading, onCancelBooking }: MyBooking
                     <button
                       type="button"
                       onClick={() => onCancelBooking(booking.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-sm font-semibold text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-sm font-semibold text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
                     >
-                      <XCircle className="h-4 w-4" />
+                      <XCircle className="h-4 w-4 shrink-0" />
                       Cancel Booking
                     </button>
                   )}

@@ -12,7 +12,7 @@ interface NavbarProps {
 
 export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) {
   const navItemClass = (tab: ActiveTab) =>
-    `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+    `inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
       activeTab === tab
         ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25'
         : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
@@ -20,24 +20,24 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
+        <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
             <Ticket className="h-5 w-5" />
           </div>
           <div>
-            <span className="text-lg font-bold tracking-tight text-white">StagePass</span>
-            <p className="text-xs text-slate-400">Live Events &amp; Ticketing</p>
+            <span className="text-base font-bold tracking-tight text-white sm:text-lg">StagePass</span>
+            <p className="hidden text-[11px] text-slate-400 sm:block">Live Events &amp; Ticketing</p>
           </div>
         </div>
 
-        <nav className="flex items-center gap-2" aria-label="Main navigation">
+        <nav className="flex flex-wrap items-center gap-1.5" aria-label="Main navigation">
           <button
             type="button"
             onClick={() => onSelectTab('events')}
             className={navItemClass('events')}
           >
-            <CalendarDays className="h-4 w-4" />
+            <CalendarDays className="h-4 w-4 shrink-0" />
             Upcoming Events
           </button>
 
@@ -46,7 +46,7 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
             onClick={() => onSelectTab('bookings')}
             className={navItemClass('bookings')}
           >
-            <Ticket className="h-4 w-4" />
+            <Ticket className="h-4 w-4 shrink-0" />
             My Bookings
           </button>
 
@@ -56,17 +56,17 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
               onClick={() => onSelectTab('admin')}
               className={navItemClass('admin')}
             >
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-4 w-4 shrink-0" />
               Admin Console
             </button>
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden text-right sm:block">
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden text-right md:block">
             <p className="text-sm font-medium text-white">{user.name}</p>
             <span
-              className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+              className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                 user.role === 'ADMIN'
                   ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
                   : 'bg-slate-800 text-slate-300'
@@ -79,9 +79,9 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
           <button
             type="button"
             onClick={onLogout}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white cursor-pointer"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-4 w-4 shrink-0" />
             Sign Out
           </button>
         </div>
