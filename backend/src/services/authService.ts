@@ -9,6 +9,7 @@ import {
   NotFoundError,
   UnauthorizedError,
 } from '../utils/errors';
+import { normalizeEmail, parseRequiredString } from '../utils/validation';
 
 export interface PublicUser {
   id: string;
@@ -34,8 +35,6 @@ export interface LoginInput {
   password: unknown;
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 function sanitizeUser(user: User): PublicUser {
   return {
     id: user.id,
@@ -44,17 +43,6 @@ function sanitizeUser(user: User): PublicUser {
     role: user.role,
     createdAt: user.createdAt,
   };
-}
-
-function normalizeEmail(rawEmail: unknown): string {
-  if (typeof rawEmail !== 'string') {
-    throw new BadRequestError('A valid email address is required');
-  }
-  const normalized = rawEmail.trim().toLowerCase();
-  if (!EMAIL_REGEX.test(normalized)) {
-    throw new BadRequestError('A valid email address is required');
-  }
-  return normalized;
 }
 
 function signToken(user: User): string {
@@ -73,9 +61,7 @@ function signToken(user: User): string {
  */
 export const authService = {
   async register(input: RegisterInput): Promise<AuthResult> {
-    if (typeof input.name !== 'string' || input.name.trim().length === 0) {
-      throw new BadRequestError('Name is required');
-    }
+    const name = parseRequiredString(input.name, 'Name');
     const email = normalizeEmail(input.email);
 
     if (typeof input.password !== 'string' || input.password.length < 6) {
@@ -90,7 +76,7 @@ export const authService = {
     const passwordHash = await bcrypt.hash(input.password, 10);
     // Always assign USER role on public registration to prevent privilege escalation.
     const user = await userRepository.create({
-      name: input.name.trim(),
+      name,
       email,
       passwordHash,
       role: 'USER',

@@ -5,7 +5,13 @@ import {
   EventSearchFilters,
   UpdateEventRecord,
 } from '../repositories/eventRepository';
-import { BadRequestError, ConflictError, NotFoundError } from '../utils/errors';
+import { ConflictError, NotFoundError } from '../utils/errors';
+import {
+  parseDateValue,
+  parseNonNegativeNumber,
+  parseRequiredString,
+  parseWholeNumber,
+} from '../utils/validation';
 
 export interface EventInputPayload {
   eventCode?: unknown;
@@ -26,45 +32,6 @@ export interface SearchQueryInput {
   minPrice?: unknown;
   maxPrice?: unknown;
   includePast?: unknown;
-}
-
-function parseRequiredString(value: unknown, fieldLabel: string): string {
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new BadRequestError(`${fieldLabel} must be a non-empty string`);
-  }
-  return value.trim();
-}
-
-function parseDateValue(value: unknown, fieldLabel: string, endOfDayIfDateOnly = false): Date {
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new BadRequestError(`${fieldLabel} must be a valid ISO date/time string`);
-  }
-  const trimmed = value.trim();
-  const normalized =
-    endOfDayIfDateOnly && /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
-      ? `${trimmed}T23:59:59.999Z`
-      : trimmed;
-
-  const parsed = new Date(normalized);
-  if (Number.isNaN(parsed.getTime())) {
-    throw new BadRequestError(`${fieldLabel} must be a valid date/time`);
-  }
-  return parsed;
-}
-
-function parseNonNegativeNumber(value: unknown, fieldLabel: string): number {
-  const num = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
-  if (typeof num !== 'number' || !Number.isFinite(num) || num < 0) {
-    throw new BadRequestError(`${fieldLabel} must be a non-negative number`);
-  }
-  return num;
-}
-
-function parseNonNegativeInteger(value: unknown, fieldLabel: string): number {
-  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
-    throw new BadRequestError(`${fieldLabel} must be a non-negative whole number`);
-  }
-  return value;
 }
 
 /**
@@ -117,7 +84,7 @@ export const eventService = {
       category: parseRequiredString(input.category, 'category'),
       dateTime: parseDateValue(input.dateTime, 'dateTime'),
       ticketPrice: parseNonNegativeNumber(input.ticketPrice, 'ticketPrice'),
-      seatsAvailable: parseNonNegativeInteger(input.seatsAvailable, 'seatsAvailable'),
+      seatsAvailable: parseWholeNumber(input.seatsAvailable, 'seatsAvailable', 0),
     };
 
     const existing = await eventRepository.findByEventCode(payload.eventCode);
@@ -163,7 +130,7 @@ export const eventService = {
       updates.ticketPrice = parseNonNegativeNumber(input.ticketPrice, 'ticketPrice');
     }
     if (input.seatsAvailable !== undefined) {
-      updates.seatsAvailable = parseNonNegativeInteger(input.seatsAvailable, 'seatsAvailable');
+      updates.seatsAvailable = parseWholeNumber(input.seatsAvailable, 'seatsAvailable', 0);
     }
 
     return eventRepository.update(id, updates);
